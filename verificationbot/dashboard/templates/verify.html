@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}Verify - Discord Verification Bot{% endblock %}
+
+{% block extra_css %}
+<script src="https://www.google.com/recaptcha/api.js" async defer></script>
+{% endblock %}
+
+{% block content %}
+<div class="verify-container">
+    <div class="verify-card">
+        <div class="verify-header">
+            <h1>Complete Verification</h1>
+            <p>One more step to unlock your access</p>
+        </div>
+
+        <div class="user-info" id="userInfo">
+            <div class="user-avatar" id="userAvatar"></div>
+            <div class="user-details">
+                <p class="user-username" id="userUsername"></p>
+                <p class="user-status">Almost verified...</p>
+            </div>
+        </div>
+
+        <form id="verifyForm" class="verify-form">
+            <div class="form-group">
+                <p class="captcha-label">Please verify you're not a bot</p>
+                <div class="g-recaptcha" data-sitekey="{{ recaptcha_site_key }}" data-theme="dark"></div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">
+                <span>Verify</span>
+                <span class="btn-loader" style="display: none;">
+                    <i class="loader"></i>
+                </span>
+            </button>
+        </form>
+
+        <div class="alert alert-info" style="display: none;" id="infoAlert">
+            <strong>Info:</strong> <span id="infoMessage"></span>
+        </div>
+
+        <div class="alert alert-success" style="display: none;" id="successAlert">
+            <strong>Success!</strong> <span id="successMessage"></span>
+        </div>
+
+        <div class="alert alert-danger" style="display: none;" id="errorAlert">
+            <strong>Error:</strong> <span id="errorMessage"></span>
+        </div>
+
+        <div class="verify-footer">
+            <p>
+                <a href="/api/logout" onclick="logout(event)">Logout</a> • 
+                <a href="https://discord.gg/" target="_blank">Discord</a>
+            </p>
+        </div>
+    </div>
+
+    <div class="verify-animation">
+        <div class="animated-checkmark"></div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/verify.js') }}"></script>
+{% endblock %}
