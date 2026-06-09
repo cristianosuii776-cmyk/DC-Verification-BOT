@@ -2,10 +2,12 @@
   "version": 2,
   "builds": [
     { "src": "api/*.js", "use": "@vercel/node" },
-    { "src": "vercel_static/**/*", "use": "@vercel/static" }
+    { "src": "vercel_static/**/*", "use": "@vercel/static" },
+    { "src": "dashboard/static/**/*", "use": "@vercel/static" }
   ],
   "routes": [
     { "src": "/api/(.*)", "dest": "/api/$1.js" },
+    { "src": "/static/(.*)", "dest": "/dashboard/static/$1" },
     { "src": "/(.*)", "dest": "/vercel_static/$1" }
   ]
 }
